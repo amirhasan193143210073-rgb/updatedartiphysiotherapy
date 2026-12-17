@@ -2618,62 +2618,75 @@ if (formElement) {
     }
 
     /* Catchy Submit Button */
-    .form-actions {
-      text-align: center !important;
-      margin: 12px 0 6px 0 !important;
-    }
+    /* Catchy Submit Button - Clean Rounded Rectangle */
+.form-actions {
+  text-align: center !important;
+  margin: 14px 0 8px 0 !important;
+  width: 100% !important;
+}
 
-    .submit-btn {
-      position: relative !important;
-      width: 100% !important;
-      background: linear-gradient(135deg, #89d909 0%, #adf071 50%, #6fb800 100%) !important;
-      background-size: 200% 200% !important;
-      animation: gradientShift 3s ease infinite !important;
-      color: #000000 !important;
-      border: none !important;
-      padding: 12px 18px !important;
-      border-radius: 999px !important;
-      font-size: 0.95rem !important;
-      font-weight: 900 !important;
-      letter-spacing: 0.02em !important;
-      cursor: pointer !important;
-      display: inline-flex !important;
-      align-items: center !important;
-      justify-content: center !important;
-      gap: 7px !important;
-      box-shadow: 0 8px 22px rgba(137, 217, 9, 0.55), inset 0 1px 0 rgba(255,255,255,0.6) !important;
-      transition: all 0.25s ease !important;
-      margin: 0 !important;
-      overflow: hidden !important;
-    }
+.submit-btn {
+  position: relative !important;
+  width: 100% !important;
+  background: linear-gradient(135deg, #89d909 0%, #adf071 50%, #6fb800 100%) !important;
+  background-size: 200% 200% !important;
+  animation: gradientShift 3s ease infinite !important;
+  color: #000000 !important;
+  border: none !important;
+  padding: 13px 20px !important;
+  border-radius: 12px !important; /* Clean modern rectangle, not a cut-off pill */
+  font-size: 0.95rem !important;
+  font-weight: 900 !important;
+  letter-spacing: 0.03em !important;
+  text-transform: uppercase !important;
+  cursor: pointer !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  box-shadow: 
+    0 6px 0 #558f00,
+    0 10px 20px rgba(137, 217, 9, 0.45) !important; /* 3D bottom edge + glow */
+  transition: all 0.15s ease !important;
+  margin: 0 !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+}
 
-    /* Shine sweep across button */
-    .submit-btn::before {
-      content: "" !important;
-      position: absolute !important;
-      top: 0 !important;
-      left: -120% !important;
-      width: 60% !important;
-      height: 100% !important;
-      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.75), transparent) !important;
-      transform: skewX(-20deg) !important;
-      animation: buttonShine 2.8s infinite !important;
-    }
+/* Shine sweep across button */
+.submit-btn::before {
+  content: "" !important;
+  position: absolute !important;
+  top: 0 !important;
+  left: -120% !important;
+  width: 60% !important;
+  height: 100% !important;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.8), transparent) !important;
+  transform: skewX(-20deg) !important;
+  animation: buttonShine 2.8s infinite !important;
+}
 
-    .submit-btn:hover {
-      transform: translateY(-2px) scale(1.02) !important;
-      box-shadow: 0 12px 28px rgba(137, 217, 9, 0.75), inset 0 1px 0 rgba(255,255,255,0.8) !important;
-    }
+.submit-btn:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 
+    0 8px 0 #558f00,
+    0 14px 26px rgba(137, 217, 9, 0.65) !important;
+}
 
-    .submit-btn:active {
-      transform: translateY(0) scale(0.99) !important;
-    }
+.submit-btn:active {
+  transform: translateY(4px) !important;
+  box-shadow: 
+    0 2px 0 #558f00,
+    0 5px 10px rgba(137, 217, 9, 0.4) !important;
+}
 
-    .submit-btn:disabled {
-      opacity: 0.65 !important;
-      cursor: not-allowed !important;
-      animation: none !important;
-    }
+.submit-btn:disabled {
+  opacity: 0.65 !important;
+  cursor: not-allowed !important;
+  animation: none !important;
+  transform: none !important;
+  box-shadow: none !important;
+}
 
     /* Compact footer */
     .form-footer {
