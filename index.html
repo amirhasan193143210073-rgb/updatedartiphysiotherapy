@@ -2421,27 +2421,27 @@ if (formElement) {
     }
 
     .popup-close {
-      position: absolute !important;
-      top: 15px !important;
-      right: 20px !important;
-      background: rgba(255, 255, 255, 0.2) !important;
-      border: none !important;
-      color: white !important;
-      font-size: 24px !important;
-      width: 35px !important;
-      height: 35px !important;
-      border-radius: 50% !important;
-      cursor: pointer !important;
-      display: flex !important;
-      align-items: center !important;
-      justify-content: center !important;
-      transition: all 0.3s ease !important;
-    }
+  position: absolute !important;
+  top: 15px !important;
+  right: 20px !important;
+  background: rgba(255, 255, 255, 0.2) !important;
+  border: none !important;
+  color: #000000 !important;          /* was white */
+  font-size: 24px !important;
+  width: 35px !important;
+  height: 35px !important;
+  border-radius: 50% !important;
+  cursor: pointer !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  transition: all 0.3s ease !important;
+}
 
-    .popup-close:hover {
-      background: rgba(255, 255, 255, 0.3) !important;
-      transform: rotate(90deg) !important;
-    }
+.popup-close:hover {
+  background: rgba(0, 0, 0, 0.12) !important;  /* subtle dark hover instead of white */
+  transform: rotate(90deg) !important;
+}
 
     .popup-form {
       padding: 30px !important;
