@@ -2379,7 +2379,7 @@ if (formElement) {
 
   <!-- Popup Styles - Loaded after Bootstrap to override conflicts -->
  <style>
-    /* ====== EYE-CATCHY POP-UP FORM ====== */
+    /* ====== COMPACT EYE-CATCHY POP-UP FORM (NO SCROLL) ====== */
     #popupForm.popup-overlay {
       position: fixed !important;
       top: 0 !important;
@@ -2392,106 +2392,102 @@ if (formElement) {
       justify-content: center !important;
       align-items: center !important;
       z-index: 99999 !important;
-      padding: 16px !important;
+      padding: 12px !important;
       animation: fadeIn 0.3s ease-out !important;
     }
 
     .popup-container {
       position: relative !important;
       background: #ffffff !important;
-      border-radius: 22px !important;
+      border-radius: 20px !important;
       box-shadow:
-        0 30px 80px rgba(0, 0, 0, 0.45),
-        0 0 0 1px rgba(137, 217, 9, 0.35) !important;
-      max-width: 460px !important;
+        0 25px 70px rgba(0, 0, 0, 0.5),
+        0 0 0 1px rgba(137, 217, 9, 0.4) !important;
+      max-width: 430px !important;
       width: 100% !important;
-      max-height: 92vh !important;
-      overflow: hidden !important;
-      animation: slideInUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) !important;
+      max-height: 96vh !important;
+      overflow: hidden !important; /* No vertical scroll */
+      animation: slideInUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) !important;
       display: flex !important;
       flex-direction: column !important;
       margin: 0 auto !important;
     }
 
-    /* Green glow ring around the card */
+    /* Glow ring */
     .popup-container::before {
       content: "" !important;
       position: absolute !important;
       inset: -2px !important;
-      border-radius: 24px !important;
+      border-radius: 22px !important;
       background: linear-gradient(135deg, #89d909, #adf071, #deedd0, #89d909) !important;
       z-index: -1 !important;
-      filter: blur(10px) !important;
-      opacity: 0.55 !important;
+      filter: blur(8px) !important;
+      opacity: 0.6 !important;
     }
 
-    /* Top ribbon */
+    /* Compact top ribbon */
     .popup-ribbon {
       background: #111827 !important;
       color: #adf071 !important;
       text-align: center !important;
-      font-size: 0.72rem !important;
+      font-size: 0.68rem !important;
       font-weight: 700 !important;
       letter-spacing: 0.14em !important;
       text-transform: uppercase !important;
-      padding: 7px 12px !important;
+      padding: 5px 10px !important;
       display: flex !important;
       align-items: center !important;
       justify-content: center !important;
-      gap: 6px !important;
+      gap: 5px !important;
       flex-shrink: 0 !important;
     }
+    .popup-ribbon i { color: #facc15 !important; }
 
-    .popup-ribbon i {
-      color: #facc15 !important;
-    }
-
-    /* Header */
+    /* Compact header */
     .popup-header {
       position: relative !important;
       background: linear-gradient(135deg, #89d909 0%, #adf071 55%, #deedd0 100%) !important;
-      color: rgb(0, 0, 0) !important;
-      padding: 22px 26px 20px !important;
+      color: #000000 !important;
+      padding: 14px 20px 12px !important;
       text-align: center !important;
       overflow: hidden !important;
       flex-shrink: 0 !important;
     }
 
-    /* Decorative circle in header */
     .popup-header::after {
       content: "" !important;
       position: absolute !important;
-      width: 180px !important;
-      height: 180px !important;
+      width: 140px !important;
+      height: 140px !important;
       border-radius: 50% !important;
       background: rgba(255, 255, 255, 0.25) !important;
-      top: -90px !important;
-      right: -60px !important;
+      top: -70px !important;
+      right: -50px !important;
       pointer-events: none !important;
     }
 
     .popup-badge {
       display: inline-flex !important;
       align-items: center !important;
-      gap: 6px !important;
+      gap: 5px !important;
       background: #111827 !important;
       color: #adf071 !important;
-      font-size: 0.72rem !important;
+      font-size: 0.65rem !important;
       font-weight: 700 !important;
       letter-spacing: 0.08em !important;
       text-transform: uppercase !important;
-      padding: 5px 12px !important;
+      padding: 4px 10px !important;
       border-radius: 999px !important;
-      margin-bottom: 10px !important;
-      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25) !important;
+      margin-bottom: 6px !important;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25) !important;
     }
 
     .popup-header h3 {
-      margin: 0 0 6px 0 !important;
-      font-size: 1.55rem !important;
+      margin: 0 0 3px 0 !important;
+      font-size: 1.35rem !important;
       font-weight: 900 !important;
       color: #000000 !important;
-      line-height: 1.2 !important;
+      line-height: 1.15 !important;
       position: relative !important;
       z-index: 1 !important;
       text-shadow: none !important;
@@ -2499,7 +2495,7 @@ if (formElement) {
 
     .popup-header p {
       margin: 0 !important;
-      font-size: 0.88rem !important;
+      font-size: 0.78rem !important;
       color: #1f2933 !important;
       font-weight: 500 !important;
       position: relative !important;
@@ -2507,19 +2503,19 @@ if (formElement) {
       opacity: 1 !important;
     }
 
-    /* Close button — black ×, clean circle */
+    /* Black close button */
     .popup-close {
       position: absolute !important;
-      top: 12px !important;
-      right: 14px !important;
+      top: 8px !important;
+      right: 10px !important;
       z-index: 3 !important;
-      width: 34px !important;
-      height: 34px !important;
+      width: 28px !important;
+      height: 28px !important;
       border-radius: 50% !important;
       border: none !important;
       background: rgba(0, 0, 0, 0.12) !important;
       color: #000000 !important;
-      font-size: 22px !important;
+      font-size: 18px !important;
       line-height: 1 !important;
       cursor: pointer !important;
       display: flex !important;
@@ -2534,54 +2530,49 @@ if (formElement) {
       transform: rotate(90deg) !important;
     }
 
-    /* Form body */
+    /* Compact form body */
     .popup-form {
-      padding: 22px 26px 20px !important;
+      padding: 14px 20px 14px !important;
       margin: 0 !important;
-      overflow-y: auto !important;
+      overflow: hidden !important; /* No scroll */
     }
 
     .form-group {
-      margin-bottom: 16px !important;
+      margin-bottom: 10px !important;
       position: relative !important;
     }
 
     .form-group label {
       display: block !important;
-      margin-bottom: 6px !important;
+      margin-bottom: 3px !important;
       font-weight: 700 !important;
       color: #111827 !important;
-      font-size: 0.85rem !important;
-    }
-
-    .form-group label .req {
-      color: #dc2626 !important;
-    }
-
-    .form-group label .opt {
-      color: #9ca3af !important;
-      font-weight: 500 !important;
       font-size: 0.78rem !important;
     }
 
-    .input-wrap {
-      position: relative !important;
+    .form-group label .req { color: #dc2626 !important; }
+    .form-group label .opt {
+      color: #9ca3af !important;
+      font-weight: 500 !important;
+      font-size: 0.72rem !important;
     }
+
+    .input-wrap { position: relative !important; }
 
     .input-wrap input,
     .input-wrap textarea,
     .form-group input,
     .form-group textarea {
       width: 100% !important;
-      padding: 13px 14px 13px 42px !important;
+      padding: 9px 10px 9px 34px !important;
       border: 2px solid #e5e7eb !important;
-      border-radius: 12px !important;
-      font-size: 0.95rem !important;
+      border-radius: 10px !important;
+      font-size: 0.88rem !important;
       background: #f9fafb !important;
       color: #111827 !important;
       box-sizing: border-box !important;
       margin: 0 !important;
-      transition: all 0.25s ease !important;
+      transition: all 0.2s ease !important;
     }
 
     .input-wrap input::placeholder,
@@ -2589,6 +2580,7 @@ if (formElement) {
     .form-group input::placeholder,
     .form-group textarea::placeholder {
       color: #9ca3af !important;
+      font-size: 0.84rem !important;
     }
 
     .input-wrap input:focus,
@@ -2598,94 +2590,110 @@ if (formElement) {
       outline: none !important;
       border-color: #89d909 !important;
       background: #ffffff !important;
-      box-shadow: 0 0 0 4px rgba(137, 217, 9, 0.18) !important;
+      box-shadow: 0 0 0 3px rgba(137, 217, 9, 0.2) !important;
     }
 
     .input-wrap textarea,
     .form-group textarea {
-      min-height: 88px !important;
-      resize: vertical !important;
+      min-height: 56px !important;
+      height: 56px !important;
+      resize: none !important; /* Fixed compact height, no resize handle */
       font-family: inherit !important;
     }
 
     .form-icon {
       position: absolute !important;
-      left: 14px !important;
+      left: 11px !important;
       top: 50% !important;
       transform: translateY(-50%) !important;
       color: #89d909 !important;
-      font-size: 15px !important;
+      font-size: 13px !important;
       pointer-events: none !important;
     }
 
     .input-wrap textarea + .form-icon,
     .form-group textarea + .form-icon {
-      top: 20px !important;
+      top: 16px !important;
       transform: none !important;
     }
 
-    /* Submit button */
+    /* Catchy Submit Button */
     .form-actions {
       text-align: center !important;
-      margin: 18px 0 12px 0 !important;
+      margin: 12px 0 6px 0 !important;
     }
 
     .submit-btn {
+      position: relative !important;
       width: 100% !important;
-      background: linear-gradient(135deg, #89d909 0%, #6fb800 100%) !important;
+      background: linear-gradient(135deg, #89d909 0%, #adf071 50%, #6fb800 100%) !important;
+      background-size: 200% 200% !important;
+      animation: gradientShift 3s ease infinite !important;
       color: #000000 !important;
       border: none !important;
-      padding: 14px 22px !important;
+      padding: 12px 18px !important;
       border-radius: 999px !important;
-      font-size: 1rem !important;
-      font-weight: 800 !important;
+      font-size: 0.95rem !important;
+      font-weight: 900 !important;
+      letter-spacing: 0.02em !important;
       cursor: pointer !important;
       display: inline-flex !important;
       align-items: center !important;
       justify-content: center !important;
-      gap: 8px !important;
-      box-shadow: 0 12px 26px rgba(137, 217, 9, 0.5) !important;
+      gap: 7px !important;
+      box-shadow: 0 8px 22px rgba(137, 217, 9, 0.55), inset 0 1px 0 rgba(255,255,255,0.6) !important;
       transition: all 0.25s ease !important;
       margin: 0 !important;
+      overflow: hidden !important;
+    }
+
+    /* Shine sweep across button */
+    .submit-btn::before {
+      content: "" !important;
+      position: absolute !important;
+      top: 0 !important;
+      left: -120% !important;
+      width: 60% !important;
+      height: 100% !important;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.75), transparent) !important;
+      transform: skewX(-20deg) !important;
+      animation: buttonShine 2.8s infinite !important;
     }
 
     .submit-btn:hover {
-      transform: translateY(-2px) !important;
-      box-shadow: 0 16px 32px rgba(137, 217, 9, 0.65) !important;
-      background: linear-gradient(135deg, #6fb800 0%, #89d909 100%) !important;
+      transform: translateY(-2px) scale(1.02) !important;
+      box-shadow: 0 12px 28px rgba(137, 217, 9, 0.75), inset 0 1px 0 rgba(255,255,255,0.8) !important;
     }
 
     .submit-btn:active {
-      transform: translateY(0) !important;
+      transform: translateY(0) scale(0.99) !important;
     }
 
     .submit-btn:disabled {
       opacity: 0.65 !important;
       cursor: not-allowed !important;
-      transform: none !important;
+      animation: none !important;
     }
 
-    /* Footer trust line */
+    /* Compact footer */
     .form-footer {
       text-align: center !important;
-      margin-top: 10px !important;
+      margin-top: 6px !important;
     }
 
     .form-footer p {
       color: #6b7280 !important;
-      font-size: 0.74rem !important;
+      font-size: 0.68rem !important;
       margin: 0 !important;
       display: flex !important;
       align-items: center !important;
       justify-content: center !important;
-      gap: 6px !important;
+      gap: 5px !important;
     }
 
-    .form-footer i {
-      color: #16a34a !important;
-    }
+    .form-footer i { color: #16a34a !important; }
 
-    /* Pop-up Trigger Button */
+    /* Floating trigger button */
     .popup-trigger {
       position: fixed !important;
       bottom: 30px !important;
@@ -2701,7 +2709,6 @@ if (formElement) {
       display: flex !important;
       align-items: center !important;
       justify-content: center !important;
-      gap: 0 !important;
       transition: all 0.3s ease !important;
       animation: pulse 2s infinite !important;
       border: 2px solid rgba(255, 255, 255, 0.6) !important;
@@ -2712,116 +2719,85 @@ if (formElement) {
       box-shadow: 0 6px 25px rgba(31, 64, 55, 0.5) !important;
     }
 
-    .popup-trigger i {
-      font-size: 18px !important;
-    }
+    .popup-trigger i { font-size: 18px !important; }
 
     /* Animations */
     @keyframes fadeIn {
-      from {
-        opacity: 0;
-      }
-      to {
-        opacity: 1;
-      }
+      from { opacity: 0; }
+      to { opacity: 1; }
     }
 
     @keyframes slideInUp {
-      from {
-        opacity: 0;
-        transform: translateY(40px) scale(0.94);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
+      from { opacity: 0; transform: translateY(35px) scale(0.95); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes buttonShine {
+      0% { left: -120%; }
+      60% { left: 140%; }
+      100% { left: 140%; }
     }
 
     @keyframes pulse {
-      0% {
-        box-shadow: 0 4px 20px rgba(31, 64, 55, 0.3);
-      }
-      50% {
-        box-shadow: 0 4px 20px rgba(31, 64, 55, 0.6);
-      }
-      100% {
-        box-shadow: 0 4px 20px rgba(31, 64, 55, 0.3);
-      }
+      0% { box-shadow: 0 4px 20px rgba(31, 64, 55, 0.3); }
+      50% { box-shadow: 0 4px 20px rgba(31, 64, 55, 0.6); }
+      100% { box-shadow: 0 4px 20px rgba(31, 64, 55, 0.3); }
     }
 
     /* Mobile Responsive */
     @media(max-width:991px) {
       .popup-container {
         width: 95% !important;
-        max-width: 450px !important;
-        margin: 20px !important;
+        max-width: 420px !important;
       }
-
-      .popup-header {
-        padding: 18px 22px 16px !important;
-      }
-
-      .popup-header h3 {
-        font-size: 1.3rem !important;
-      }
-
-      .popup-form {
-        padding: 20px !important;
-      }
-
+      .popup-header { padding: 12px 16px 10px !important; }
+      .popup-header h3 { font-size: 1.2rem !important; }
+      .popup-form { padding: 12px 16px 12px !important; }
       .input-wrap input,
       .input-wrap textarea,
       .form-group input,
       .form-group textarea {
-        padding: 12px 12px 12px 38px !important;
-        font-size: 0.9rem !important;
+        padding: 8px 10px 8px 32px !important;
+        font-size: 0.85rem !important;
       }
-
+      .input-wrap textarea,
+      .form-group textarea {
+        min-height: 48px !important;
+        height: 48px !important;
+      }
       .submit-btn {
-        padding: 13px 20px !important;
-        font-size: 0.92rem !important;
+        padding: 11px 16px !important;
+        font-size: 0.88rem !important;
       }
-
       .popup-trigger {
         bottom: 20px !important;
         right: 20px !important;
         width: 52px !important;
         height: 52px !important;
       }
-
-      .popup-trigger span {
-        display: none !important;
-      }
-
-      .popup-trigger i {
-        font-size: 18px !important;
-      }
+      .popup-trigger span { display: none !important; }
+      .popup-trigger i { font-size: 18px !important; }
     }
 
     @media (max-width: 480px) {
-      .popup-container {
-        max-width: 100% !important;
-        border-radius: 18px !important;
-      }
-
-      .popup-header {
-        padding: 16px 18px 14px !important;
-      }
-
-      .popup-header h3 {
-        font-size: 1.25rem !important;
-      }
-
-      .popup-form {
-        padding: 18px 18px 16px !important;
-      }
-
+      .popup-container { border-radius: 16px !important; }
+      .popup-header { padding: 10px 14px 8px !important; }
+      .popup-header h3 { font-size: 1.1rem !important; }
+      .popup-header p { font-size: 0.72rem !important; }
+      .popup-form { padding: 10px 14px 10px !important; }
+      .form-group { margin-bottom: 8px !important; }
       .popup-close {
-        width: 30px !important;
-        height: 30px !important;
-        font-size: 20px !important;
-        top: 10px !important;
-        right: 10px !important;
+        width: 26px !important;
+        height: 26px !important;
+        font-size: 17px !important;
+        top: 6px !important;
+        right: 8px !important;
       }
     }
   </style>
