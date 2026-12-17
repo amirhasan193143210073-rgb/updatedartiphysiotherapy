@@ -2065,46 +2065,61 @@
   </script>
 
   <!-- Beautiful Pop-up Form -->
-  <div id="popupForm" class="popup-overlay">
-    <div class="popup-container">
-      <div class="popup-header">
-        <h3 style="color: rgb(0, 0, 0) !important;">Get Your Free Consultation!</h3>
-        <p>Fill in your details and we'll get back to you within 24 hours</p>
-        <button class="popup-close" onclick="closePopup()">&times;</button>
-      </div>
-      
-      <form class="popup-form" id="visitorForm">
-        <div class="form-group">
-          <label for="visitorName">Full Name *</label>
-          <input type="text" id="visitorName" name="name" required placeholder="Enter your full name">
-          <i class="fa-solid fa-user form-icon"></i>
-        </div>
-        
-        <div class="form-group">
-          <label for="visitorPhone">Phone Number *</label>
-          <input type="tel" id="visitorPhone" name="phone" required placeholder="Enter your phone number">
-          <i class="fa-solid fa-phone form-icon"></i>
-        </div>
-        
-        <div class="form-group">
-          <label for="visitorMessage">Message (Optional)</label>
-          <textarea id="visitorMessage" name="message" placeholder="Tell us about your condition or any specific requirements"></textarea>
-          <i class="fa-solid fa-comment form-icon"></i>
-        </div>
-        
-        <div class="form-actions">
-          <button type="submit" class="submit-btn">
-            <i class="fa-solid fa-paper-plane"></i>
-            Get Free Consultation
-          </button>
-        </div>
-        
-        <div class="form-footer">
-          <p><i class="fa-solid fa-shield-halved"></i> Your information is 100% secure and will never be shared</p>
-        </div>
-      </form>
+<div id="popupForm" class="popup-overlay">
+  <div class="popup-container">
+    <!-- Decorative top ribbon -->
+    <div class="popup-ribbon">
+      <span><i class="fa-solid fa-bolt"></i> Limited time offer</span>
     </div>
+
+    <div class="popup-header">
+      <div class="popup-badge">
+        <i class="fa-solid fa-stethoscope"></i>
+        <span>Free Consultation</span>
+      </div>
+      <h3>Get Your Free Consultation!</h3>
+      <p>Fill in your details and we'll get back to you within 24 hours</p>
+      <button class="popup-close" onclick="closePopup()" aria-label="Close">&times;</button>
+    </div>
+
+    <form class="popup-form" id="visitorForm">
+      <div class="form-group">
+        <label for="visitorName">Full Name <span class="req">*</span></label>
+        <div class="input-wrap">
+          <i class="fa-solid fa-user form-icon"></i>
+          <input type="text" id="visitorName" name="name" required placeholder="Enter your full name">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="visitorPhone">Phone Number <span class="req">*</span></label>
+        <div class="input-wrap">
+          <i class="fa-solid fa-phone form-icon"></i>
+          <input type="tel" id="visitorPhone" name="phone" required placeholder="Enter your phone number">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="visitorMessage">Message <span class="opt">(Optional)</span></label>
+        <div class="input-wrap">
+          <i class="fa-solid fa-comment form-icon"></i>
+          <textarea id="visitorMessage" name="message" placeholder="Tell us about your condition or any specific requirements"></textarea>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="submit-btn">
+          <i class="fa-solid fa-paper-plane"></i>
+          <span>Get Free Consultation</span>
+        </button>
+      </div>
+
+      <div class="form-footer">
+        <p><i class="fa-solid fa-shield-halved"></i> Your information is 100% secure and will never be shared</p>
+      </div>
+    </form>
   </div>
+</div>
 
   <!-- Pop-up Trigger Button -->
   <div class="popup-trigger" onclick="openPopup()">
@@ -2363,196 +2378,311 @@ if (formElement) {
   </script>
 
   <!-- Popup Styles - Loaded after Bootstrap to override conflicts -->
-  <style>
-    /* ====== BEAUTIFUL POP-UP FORM ====== */
+ <style>
+    /* ====== EYE-CATCHY POP-UP FORM ====== */
     #popupForm.popup-overlay {
       position: fixed !important;
       top: 0 !important;
       left: 0 !important;
       width: 100% !important;
       height: 100% !important;
-      background: rgba(0, 0, 0, 0.8) !important;
-      backdrop-filter: blur(5px) !important;
+      background: rgba(8, 20, 10, 0.72) !important;
+      backdrop-filter: blur(8px) !important;
       display: none !important;
       justify-content: center !important;
       align-items: center !important;
-      z-index: 9999 !important;
+      z-index: 99999 !important;
+      padding: 16px !important;
       animation: fadeIn 0.3s ease-out !important;
     }
 
     .popup-container {
-      background: #ffffff !important;
-      border-radius: 15px !important;
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3) !important;
-      max-width: 500px !important;
-      width: 90% !important;
-      max-height: 90vh !important;
-      overflow-y: hidden !important;
       position: relative !important;
-      animation: slideInUp 0.4s ease-out !important;
-      border: 1px solid #e1e5e9 !important;
+      background: #ffffff !important;
+      border-radius: 22px !important;
+      box-shadow:
+        0 30px 80px rgba(0, 0, 0, 0.45),
+        0 0 0 1px rgba(137, 217, 9, 0.35) !important;
+      max-width: 460px !important;
+      width: 100% !important;
+      max-height: 92vh !important;
+      overflow: hidden !important;
+      animation: slideInUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) !important;
+      display: flex !important;
+      flex-direction: column !important;
       margin: 0 auto !important;
     }
 
-    .popup-header {
-      background: linear-gradient(135deg, #2c5aa0 0%, #1e3a5f 100%) !important;
-      color: rgb(0, 0, 0) !important;
-      padding: 25px 30px !important;
-      border-radius: 15px 15px 0 0 !important;
+    /* Green glow ring around the card */
+    .popup-container::before {
+      content: "" !important;
+      position: absolute !important;
+      inset: -2px !important;
+      border-radius: 24px !important;
+      background: linear-gradient(135deg, #89d909, #adf071, #deedd0, #89d909) !important;
+      z-index: -1 !important;
+      filter: blur(10px) !important;
+      opacity: 0.55 !important;
+    }
+
+    /* Top ribbon */
+    .popup-ribbon {
+      background: #111827 !important;
+      color: #adf071 !important;
       text-align: center !important;
+      font-size: 0.72rem !important;
+      font-weight: 700 !important;
+      letter-spacing: 0.14em !important;
+      text-transform: uppercase !important;
+      padding: 7px 12px !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      gap: 6px !important;
+      flex-shrink: 0 !important;
+    }
+
+    .popup-ribbon i {
+      color: #facc15 !important;
+    }
+
+    /* Header */
+    .popup-header {
       position: relative !important;
-      margin: 0 !important;
+      background: linear-gradient(135deg, #89d909 0%, #adf071 55%, #deedd0 100%) !important;
+      color: rgb(0, 0, 0) !important;
+      padding: 22px 26px 20px !important;
+      text-align: center !important;
+      overflow: hidden !important;
+      flex-shrink: 0 !important;
+    }
+
+    /* Decorative circle in header */
+    .popup-header::after {
+      content: "" !important;
+      position: absolute !important;
+      width: 180px !important;
+      height: 180px !important;
+      border-radius: 50% !important;
+      background: rgba(255, 255, 255, 0.25) !important;
+      top: -90px !important;
+      right: -60px !important;
+      pointer-events: none !important;
+    }
+
+    .popup-badge {
+      display: inline-flex !important;
+      align-items: center !important;
+      gap: 6px !important;
+      background: #111827 !important;
+      color: #adf071 !important;
+      font-size: 0.72rem !important;
+      font-weight: 700 !important;
+      letter-spacing: 0.08em !important;
+      text-transform: uppercase !important;
+      padding: 5px 12px !important;
+      border-radius: 999px !important;
+      margin-bottom: 10px !important;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25) !important;
     }
 
     .popup-header h3 {
-      margin: 0 0 10px 0 !important;
-      font-size: 24px !important;
-      font-weight: 700 !important;
-      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3) !important;
-      color: rgb(0, 0, 0) !important;
+      margin: 0 0 6px 0 !important;
+      font-size: 1.55rem !important;
+      font-weight: 900 !important;
+      color: #000000 !important;
+      line-height: 1.2 !important;
+      position: relative !important;
+      z-index: 1 !important;
+      text-shadow: none !important;
     }
 
     .popup-header p {
       margin: 0 !important;
-      font-size: 14px !important;
-      opacity: 0.9 !important;
-      font-weight: 300 !important;
-      color: rgb(0, 0, 0) !important;
+      font-size: 0.88rem !important;
+      color: #1f2933 !important;
+      font-weight: 500 !important;
+      position: relative !important;
+      z-index: 1 !important;
+      opacity: 1 !important;
     }
 
+    /* Close button — black ×, clean circle */
     .popup-close {
-  position: absolute !important;
-  top: 15px !important;
-  right: 20px !important;
-  background: rgba(255, 255, 255, 0.2) !important;
-  border: none !important;
-  color: #000000 !important;          /* was white */
-  font-size: 24px !important;
-  width: 35px !important;
-  height: 35px !important;
-  border-radius: 50% !important;
-  cursor: pointer !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  transition: all 0.3s ease !important;
-}
+      position: absolute !important;
+      top: 12px !important;
+      right: 14px !important;
+      z-index: 3 !important;
+      width: 34px !important;
+      height: 34px !important;
+      border-radius: 50% !important;
+      border: none !important;
+      background: rgba(0, 0, 0, 0.12) !important;
+      color: #000000 !important;
+      font-size: 22px !important;
+      line-height: 1 !important;
+      cursor: pointer !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      transition: all 0.25s ease !important;
+    }
 
-.popup-close:hover {
-  background: rgba(0, 0, 0, 0.12) !important;  /* subtle dark hover instead of white */
-  transform: rotate(90deg) !important;
-}
+    .popup-close:hover {
+      background: #000000 !important;
+      color: #adf071 !important;
+      transform: rotate(90deg) !important;
+    }
 
+    /* Form body */
     .popup-form {
-      padding: 30px !important;
+      padding: 22px 26px 20px !important;
       margin: 0 !important;
+      overflow-y: auto !important;
     }
 
     .form-group {
-      margin-bottom: 25px !important;
+      margin-bottom: 16px !important;
       position: relative !important;
     }
 
     .form-group label {
       display: block !important;
-      margin-bottom: 8px !important;
-      font-weight: 600 !important;
-      color: #333 !important;
-      font-size: 14px !important;
+      margin-bottom: 6px !important;
+      font-weight: 700 !important;
+      color: #111827 !important;
+      font-size: 0.85rem !important;
     }
 
+    .form-group label .req {
+      color: #dc2626 !important;
+    }
+
+    .form-group label .opt {
+      color: #9ca3af !important;
+      font-weight: 500 !important;
+      font-size: 0.78rem !important;
+    }
+
+    .input-wrap {
+      position: relative !important;
+    }
+
+    .input-wrap input,
+    .input-wrap textarea,
     .form-group input,
     .form-group textarea {
       width: 100% !important;
-      padding: 15px 45px 15px 15px !important;
-      border: 2px solid #e1e5e9 !important;
-      border-radius: 10px !important;
-      font-size: 16px !important;
-      transition: all 0.3s ease !important;
-      background: #f8f9fa !important;
+      padding: 13px 14px 13px 42px !important;
+      border: 2px solid #e5e7eb !important;
+      border-radius: 12px !important;
+      font-size: 0.95rem !important;
+      background: #f9fafb !important;
+      color: #111827 !important;
       box-sizing: border-box !important;
       margin: 0 !important;
+      transition: all 0.25s ease !important;
     }
 
+    .input-wrap input::placeholder,
+    .input-wrap textarea::placeholder,
+    .form-group input::placeholder,
+    .form-group textarea::placeholder {
+      color: #9ca3af !important;
+    }
+
+    .input-wrap input:focus,
+    .input-wrap textarea:focus,
     .form-group input:focus,
     .form-group textarea:focus {
       outline: none !important;
-      border-color: #2c5aa0 !important;
-      background: white !important;
-      box-shadow: 0 0 0 3px rgba(44, 90, 160, 0.1) !important;
-      transform: translateY(-2px) !important;
+      border-color: #89d909 !important;
+      background: #ffffff !important;
+      box-shadow: 0 0 0 4px rgba(137, 217, 9, 0.18) !important;
     }
 
+    .input-wrap textarea,
     .form-group textarea {
-      min-height: 100px !important;
+      min-height: 88px !important;
       resize: vertical !important;
       font-family: inherit !important;
     }
 
     .form-icon {
       position: absolute !important;
-      right: 15px !important;
+      left: 14px !important;
       top: 50% !important;
       transform: translateY(-50%) !important;
       color: #89d909 !important;
-      font-size: 16px !important;
+      font-size: 15px !important;
       pointer-events: none !important;
     }
 
+    .input-wrap textarea + .form-icon,
     .form-group textarea + .form-icon {
-      top: 25px !important;
+      top: 20px !important;
       transform: none !important;
     }
 
+    /* Submit button */
     .form-actions {
       text-align: center !important;
-      margin: 30px 0 20px 0 !important;
+      margin: 18px 0 12px 0 !important;
     }
 
     .submit-btn {
-      background: linear-gradient(135deg, #2c5aa0 0%, #1e3a5f 100%) !important;
-      color: white !important;
+      width: 100% !important;
+      background: linear-gradient(135deg, #89d909 0%, #6fb800 100%) !important;
+      color: #000000 !important;
       border: none !important;
-      padding: 15px 40px !important;
-      border-radius: 50px !important;
-      font-size: 16px !important;
-      font-weight: 600 !important;
+      padding: 14px 22px !important;
+      border-radius: 999px !important;
+      font-size: 1rem !important;
+      font-weight: 800 !important;
       cursor: pointer !important;
-      transition: all 0.3s ease !important;
-      box-shadow: 0 4px 15px rgba(44, 90, 160, 0.3) !important;
       display: inline-flex !important;
       align-items: center !important;
-      gap: 10px !important;
+      justify-content: center !important;
+      gap: 8px !important;
+      box-shadow: 0 12px 26px rgba(137, 217, 9, 0.5) !important;
+      transition: all 0.25s ease !important;
       margin: 0 !important;
     }
 
     .submit-btn:hover {
       transform: translateY(-2px) !important;
-      box-shadow: 0 6px 20px rgba(44, 90, 160, 0.4) !important;
-      background: linear-gradient(135deg, #1e3a5f 0%, #2c5aa0 100%) !important;
+      box-shadow: 0 16px 32px rgba(137, 217, 9, 0.65) !important;
+      background: linear-gradient(135deg, #6fb800 0%, #89d909 100%) !important;
     }
 
     .submit-btn:active {
       transform: translateY(0) !important;
     }
 
+    .submit-btn:disabled {
+      opacity: 0.65 !important;
+      cursor: not-allowed !important;
+      transform: none !important;
+    }
+
+    /* Footer trust line */
     .form-footer {
       text-align: center !important;
-      margin-top: 20px !important;
+      margin-top: 10px !important;
     }
 
     .form-footer p {
-      color: #666 !important;
-      font-size: 12px !important;
+      color: #6b7280 !important;
+      font-size: 0.74rem !important;
       margin: 0 !important;
       display: flex !important;
       align-items: center !important;
       justify-content: center !important;
-      gap: 8px !important;
+      gap: 6px !important;
     }
 
     .form-footer i {
-      color: #28a745 !important;
+      color: #16a34a !important;
     }
 
     /* Pop-up Trigger Button */
@@ -2599,7 +2729,7 @@ if (formElement) {
     @keyframes slideInUp {
       from {
         opacity: 0;
-        transform: translateY(50px) scale(0.9);
+        transform: translateY(40px) scale(0.94);
       }
       to {
         opacity: 1;
@@ -2628,26 +2758,28 @@ if (formElement) {
       }
 
       .popup-header {
-        padding: 20px 25px !important;
+        padding: 18px 22px 16px !important;
       }
 
       .popup-header h3 {
-        font-size: 20px !important;
+        font-size: 1.3rem !important;
       }
 
       .popup-form {
-        padding: 25px !important;
+        padding: 20px !important;
       }
 
+      .input-wrap input,
+      .input-wrap textarea,
       .form-group input,
       .form-group textarea {
-        padding: 12px 40px 12px 12px !important;
-        font-size: 14px !important;
+        padding: 12px 12px 12px 38px !important;
+        font-size: 0.9rem !important;
       }
 
       .submit-btn {
-        padding: 12px 30px !important;
-        font-size: 14px !important;
+        padding: 13px 20px !important;
+        font-size: 0.92rem !important;
       }
 
       .popup-trigger {
@@ -2663,6 +2795,33 @@ if (formElement) {
 
       .popup-trigger i {
         font-size: 18px !important;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .popup-container {
+        max-width: 100% !important;
+        border-radius: 18px !important;
+      }
+
+      .popup-header {
+        padding: 16px 18px 14px !important;
+      }
+
+      .popup-header h3 {
+        font-size: 1.25rem !important;
+      }
+
+      .popup-form {
+        padding: 18px 18px 16px !important;
+      }
+
+      .popup-close {
+        width: 30px !important;
+        height: 30px !important;
+        font-size: 20px !important;
+        top: 10px !important;
+        right: 10px !important;
       }
     }
   </style>
