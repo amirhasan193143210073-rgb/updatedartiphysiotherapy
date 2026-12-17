@@ -2169,26 +2169,25 @@
               margin: 0 !important;
             `;
             
-            // Style header text
-            const headerH3 = header.querySelector('h3');
-            if (headerH3) {
-              headerH3.style.cssText = `
-                margin: 0 0 5px 0 !important;
-                font-size: 20px !important;
-                font-weight: 700 !important;
-                color: white !important;
-              `;
-            }
-            
-            const headerP = header.querySelector('p');
-            if (headerP) {
-              headerP.style.cssText = `
-                margin: 0 !important;
-                font-size: 12px !important;
-                opacity: 0.9 !important;
-                color: white !important;
-              `;
-            }
+           const headerH3 = header.querySelector('h3');
+if (headerH3) {
+  headerH3.style.cssText = `
+    margin: 0 0 5px 0 !important;
+    font-size: 20px !important;
+    font-weight: 700 !important;
+    color: #000000 !important;
+  `;
+}
+
+const headerP = header.querySelector('p');
+if (headerP) {
+  headerP.style.cssText = `
+    margin: 0 !important;
+    font-size: 12px !important;
+    opacity: 0.9 !important;
+    color: #000000 !important;
+  `;
+}
           }
           
           // Style the form with reduced field heights
