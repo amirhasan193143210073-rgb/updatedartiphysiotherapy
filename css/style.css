@@ -4308,3 +4308,12 @@ textarea {
         grid-column: span 1;
     }
 }
+
+/* Pop-up heading and subtitle in black */
+#popupForm .popup-header h3,
+#popupForm .popup-header p {
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+    text-shadow: none !important;
+    opacity: 1 !important;
+}
