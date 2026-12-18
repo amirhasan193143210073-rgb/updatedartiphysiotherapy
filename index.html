@@ -2134,144 +2134,29 @@
   <!-- Pop-up JavaScript -->
   <script>
     // Global functions for popup control
+    // Opening/closing only: all visual styles are defined in the scoped CSS.
+    // Preserve the page's previous overflow value so closing restores scrolling.
+    let previousPopupBodyOverflow = null;
+
     function openPopup() {
       const popup = document.getElementById('popupForm');
-      if (popup) {
-        // Force all styles to make popup visible - override any CSS conflicts
-        popup.style.cssText = `
-          display: flex !important;
-          position: fixed !important;
-          top: 0 !important;
-          left: 0 !important;
-          width: 100vw !important;
-          height: 100vh !important;
-          background: rgba(0, 0, 0, 0.8) !important;
-          backdrop-filter: blur(5px) !important;
-          justify-content: center !important;
-          align-items: center !important;
-          z-index: 99999 !important;
-          animation: fadeIn 0.3s ease-out !important;
-        `;
-        document.body.style.overflow = 'hidden';
-        
-        // Force popup container to be visible with better styling
-        const container = popup.querySelector('.popup-container');
-        if (container) {
-          container.style.cssText = `
-            display: block !important;
-            background: #ffffff !important;
-            width: 450px !important;
-            max-height: 80vh !important;
-            border-radius: 15px !important;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3) !important;
-            margin: 0 !important;
-            padding: 0 !important;
-            position: relative !important;
-            z-index: 1 !important;
-            overflow-y: visible !important;
-          `;
-          
-          // Style the header with reduced height
-          const header = container.querySelector('.popup-header');
-          if (header) {
-            header.style.cssText = `
-              background: linear-gradient(135deg, #e8eef2 0%, #f9f6f0 55%, #e4cfac 100%) !important;
-              color: #18364a !important;
-              padding: 15px 25px !important;
-              border-radius: 15px 15px 0 0 !important;
-              text-align: center !important;
-              position: relative !important;
-              margin: 0 !important;
-            `;
-            
-           const headerH3 = header.querySelector('h3');
-if (headerH3) {
-  headerH3.style.cssText = `
-    margin: 0 0 5px 0 !important;
-    font-size: 20px !important;
-    font-weight: 700 !important;
-    color: #18364a !important;
-  `;
-}
-
-const headerP = header.querySelector('p');
-if (headerP) {
-  headerP.style.cssText = `
-    margin: 0 !important;
-    font-size: 12px !important;
-    opacity: 0.9 !important;
-    color: #18364a !important;
-  `;
-}
-          }
-          
-          // Style the form with reduced field heights
-          const form = container.querySelector('.popup-form');
-          if (form) {
-            form.style.cssText = `
-              padding: 20px !important;
-              margin: 0 !important;
-            `;
-            
-            // Style form fields
-            const inputs = form.querySelectorAll('input, textarea');
-            inputs.forEach(input => {
-              input.style.cssText = `
-                width: 100% !important;
-                padding: 10px 35px 10px 12px !important;
-                border: 2px solid #e1e5e9 !important;
-                border-radius: 8px !important;
-                font-size: 14px !important;
-                background: #f8f9fa !important;
-                box-sizing: border-box !important;
-                margin-bottom: 5px !important;
-                transition: all 0.3s ease !important;
-              `;
-            });
-            
-            // Style labels
-            const labels = form.querySelectorAll('label');
-            labels.forEach(label => {
-              label.style.cssText = `
-                display: block !important;
-                margin-bottom: 3px !important;
-                font-weight: 600 !important;
-                color: #333 !important;
-                font-size: 13px !important;
-              `;
-            });
-            
-            // Style submit button
-            const submitBtn = form.querySelector('.submit-btn');
-            if (submitBtn) {
-              submitBtn.style.cssText = `
-                background: #23465c !important;
-                color: #ffffff !important;
-                border: none !important;
-                padding: 12px 30px !important;
-                border-radius: 25px !important;
-                font-size: 14px !important;
-                font-weight: 600 !important;
-                cursor: pointer !important;
-                width: 60% !important;
-                margin: 0px auto !important;
-                display: block !important;
-                text-align: center !important;
-              `;
-            }
-          }
-          
-        }
+      if (!popup) return;
+      if (previousPopupBodyOverflow === null) {
+        previousPopupBodyOverflow = document.body.style.overflow;
       }
+      popup.style.setProperty('display', 'flex', 'important');
+      document.body.style.overflow = 'hidden';
     }
 
     function closePopup() {
       const popup = document.getElementById('popupForm');
-      if (popup) {
-        popup.style.display = 'none';
-        document.body.style.overflow = 'auto';
-        localStorage.setItem('popupShown', 'true');
+      if (!popup) return;
+      popup.style.setProperty('display', 'none', 'important');
+      if (previousPopupBodyOverflow !== null) {
+        document.body.style.overflow = previousPopupBodyOverflow;
+        previousPopupBodyOverflow = null;
       }
+      localStorage.setItem('popupShown', 'true');
     }
 
     // Wait for DOM to be fully loaded
@@ -3295,7 +3180,167 @@ html body #footer a:focus-visible {
     background: var(--arti-white) !important;
   }
 }
-  </style>
+  
+
+/* Consultation popup refinement — scoped to the consultation modal only. */
+html body #popupForm.popup-overlay {
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  height: 100dvh !important;
+  box-sizing: border-box !important;
+  padding: 12px !important;
+  overflow: hidden !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+html body #popupForm .popup-container {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: 400px !important;
+  min-width: 0 !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: calc(100vh - 24px) !important;
+  max-height: calc(100dvh - 24px) !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border-radius: 18px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important; /* Small screens stay usable, without a visible scrollbar. */
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+  overscroll-behavior: contain;
+}
+html body #popupForm .popup-container::-webkit-scrollbar,
+html body #popupForm .popup-form::-webkit-scrollbar,
+html body #popupForm textarea::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+html body #popupForm .popup-ribbon,
+html body #popupForm .popup-header,
+html body #popupForm .popup-form {
+  flex: 0 0 auto !important;
+}
+html body #popupForm .popup-ribbon {
+  padding: 6px 10px !important;
+}
+html body #popupForm .popup-header {
+  padding: 12px 34px 12px 16px !important;
+  text-align: center !important;
+}
+html body #popupForm .popup-header p {
+  font-size: .79rem !important;
+  line-height: 1.4 !important;
+}
+html body #popupForm .popup-badge {
+  margin-bottom: 5px !important;
+}
+html body #popupForm .popup-form {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  padding: 16px 20px 15px !important;
+  margin: 0 !important;
+  max-height: none !important;
+  min-height: 0 !important;
+  overflow: visible !important;
+}
+html body #popupForm .form-group {
+  margin: 0 0 10px !important;
+}
+html body #popupForm .form-group label {
+  margin: 0 0 4px !important;
+  font-size: .8rem !important;
+  line-height: 1.35 !important;
+}
+html body #popupForm .input-wrap input,
+html body #popupForm .input-wrap textarea {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  padding: 9px 11px !important;
+  margin: 0 !important;
+  line-height: 1.4 !important;
+  font-size: .88rem !important;
+}
+html body #popupForm .input-wrap input {
+  min-height: 42px !important;
+}
+html body #popupForm .input-wrap textarea {
+  display: block !important;
+  min-height: 56px !important;
+  height: 56px !important;
+  max-height: 56px !important;
+  resize: none !important;
+  overflow-y: auto !important;
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+html body #popupForm .form-actions {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  margin: 12px 0 10px !important;
+}
+html body #popupForm .submit-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex: 0 1 auto !important;
+  gap: 8px !important;
+  box-sizing: border-box !important;
+  width: fit-content !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  min-height: 44px !important;
+  margin: 0 auto !important;
+  padding: 11px 22px !important;
+  border: 1px solid var(--arti-navy) !important;
+  border-radius: 10px !important;
+  background: var(--arti-navy) !important;
+  color: var(--arti-white) !important;
+  font-size: .88rem !important;
+  font-weight: 700 !important;
+  line-height: 1.35 !important;
+  letter-spacing: .01em !important;
+  text-transform: none !important;
+  text-align: center !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere;
+  box-shadow: 0 4px 12px rgba(24, 54, 74, .16) !important;
+  animation: none !important;
+  transform: none !important;
+  transition: background .18s ease, box-shadow .18s ease !important;
+}
+html body #popupForm .submit-btn::before { content: none !important; }
+html body #popupForm .submit-btn i { font-size: .85rem !important; flex-shrink: 0; }
+html body #popupForm .submit-btn:hover:not(:disabled) {
+  background: var(--arti-blue) !important;
+  box-shadow: 0 5px 14px rgba(24, 54, 74, .22) !important;
+  transform: none !important;
+}
+html body #popupForm .submit-btn:active:not(:disabled) {
+  box-shadow: 0 2px 6px rgba(24, 54, 74, .15) !important;
+  transform: none !important;
+}
+html body #popupForm .submit-btn:disabled { box-shadow: none !important; }
+html body #popupForm .form-footer p {
+  line-height: 1.35 !important;
+  font-size: .68rem !important;
+}
+@media (max-width: 480px), (max-height: 600px) {
+  html body #popupForm .popup-container { border-radius: 15px !important; }
+  html body #popupForm .popup-header { padding: 10px 32px 9px 14px !important; }
+  html body #popupForm .popup-form { padding: 12px 15px !important; }
+  html body #popupForm .form-group { margin-bottom: 8px !important; }
+  html body #popupForm .form-actions { margin: 10px 0 8px !important; }
+  html body #popupForm .submit-btn { padding: 10px 18px !important; }
+}
+</style>
 
 </body>
 
