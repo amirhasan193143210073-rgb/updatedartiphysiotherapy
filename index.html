@@ -951,8 +951,10 @@
   </header>
   <div class="announcement-band">
     <div class="announcement-band-inner">
+      <div class="announcement-marquee-window">
       <div class="announcement-marquee">
-        <span>Care That Moves With You<span class="announcement-dot"></span>Indias only online rehab<span class="announcement-dot"></span>Christmas &amp; New Year Special<span class="announcement-dot"></span>A Healthier Start Begins This Season<span class="announcement-dot"></span>Move Better<span class="announcement-dot"></span>Live Better<span class="announcement-dot"></span>Start Today<span class="announcement-dot"></span>Care Beyond Exercise<span class="announcement-dot"></span>Pain-Free Living Starts Here<span class="announcement-dot"></span>Choose a Pain-Free Tomorrow</span>
+        <span>Care That Moves With You<span class="announcement-dot"></span>India’s only online rehab<span class="announcement-dot"></span>Christmas &amp; New Year Special<span class="announcement-dot"></span>A Healthier Start Begins This Season<span class="announcement-dot"></span>Move Better<span class="announcement-dot"></span>Live Better<span class="announcement-dot"></span>Start Today<span class="announcement-dot"></span>Care Beyond Exercise<span class="announcement-dot"></span>Pain-Free Living Starts Here<span class="announcement-dot"></span>Choose a Pain-Free Tomorrow</span>
+      </div>
       </div>
 
       <button type="button" class="offer-button" onclick="openPopup()">
@@ -4082,6 +4084,89 @@ html body #treatment-areas { scroll-margin-top: 110px; }
 @media (prefers-reduced-motion: reduce) {
   html body #hero.arti-hero .arti-hero-primary,
   html body #hero.arti-hero .arti-hero-secondary { transition: none !important; transform: none !important; }
+}
+
+
+/* Compact announcement ribbon — keep the header and ribbon in document flow. */
+html body { padding-top: 0 !important; }
+html body > header {
+  position: sticky !important;
+  top: 0 !important;
+}
+html body > .announcement-band {
+  position: relative !important;
+  top: auto !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 3px 0 !important;
+  min-height: 0 !important;
+  height: auto !important;
+  line-height: 1.35 !important;
+  box-shadow: none !important;
+  overflow: hidden !important;
+}
+html body .announcement-band .announcement-band-inner {
+  box-sizing: border-box !important;
+  width: calc(100% - 32px) !important;
+  max-width: 1240px !important;
+  min-width: 0 !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+  gap: 12px !important;
+}
+html body .announcement-band .announcement-marquee-window {
+  flex: 1 1 0 !important;
+  min-width: 0 !important;
+  overflow: hidden !important;
+}
+html body .announcement-band .announcement-marquee {
+  width: max-content !important;
+  font-size: 12px !important;
+  line-height: 18px !important;
+  align-items: center !important;
+}
+html body .announcement-band .announcement-marquee span { gap: 8px !important; }
+html body .announcement-band .announcement-dot {
+  width: 4px !important;
+  height: 4px !important;
+  flex: 0 0 4px !important;
+}
+html body .announcement-band .offer-button {
+  flex: 0 0 auto !important;
+  padding: 4px 10px !important;
+  margin: 0 !important;
+  min-height: 0 !important;
+  font-size: 11px !important;
+  line-height: 16px !important;
+  gap: 4px !important;
+  box-shadow: none !important;
+}
+html body .announcement-band .offer-old-price,
+html body .announcement-band .offer-new-price {
+  font-size: inherit !important;
+  line-height: inherit !important;
+}
+html body .announcement-band:hover .announcement-marquee,
+html body .announcement-band:focus-within .announcement-marquee { animation-play-state: paused; }
+/* A clear visual gap before the hero; avoid fixed-position overlap. */
+html body > .announcement-band + #hero.arti-hero { padding-top: 22px !important; }
+@media (max-width: 768px) {
+  html body .announcement-band .announcement-band-inner {
+    width: calc(100% - 20px) !important;
+    gap: 8px !important;
+  }
+  html body .announcement-band .announcement-marquee { font-size: 11px !important; }
+  html body .announcement-band .offer-button {
+    font-size: 10px !important;
+    padding: 4px 7px !important;
+  }
+  html body > .announcement-band + #hero.arti-hero { padding-top: 16px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html body .announcement-band .announcement-marquee { animation: none !important; }
+  html body .announcement-band .announcement-marquee-window { overflow-x: auto !important; }
 }
 
 </style>
