@@ -983,51 +983,74 @@
 
   </section>
 
-  <!-- What We Treat style section below hero -->
-  <section class="pain-section">
+  <!-- Interactive What We Treat section -->
+  <section class="pain-section pain-showcase" aria-labelledby="painShowcaseTitle">
     <div class="pain-section-inner">
       <div class="pain-text">
-        <p class="pain-eyebrow">WHAT WE TREAT</p>
-        <h2>Say <span>Goodbye</span> To Pain</h2>
-        <p class="pain-subtitle">Arti Physiotherapy provides treatment for all musculoskeletal issues from head to toe 
-          &mdash; neck, back, shoulder, knee and more &mdash; so you can move freely again.</p>
-        <img src="images/arrow.96051d509cdbe450ab10eee122c38e4c.svg" alt="Curved arrow" class="pain-arrow-img">
+        <p class="pain-eyebrow"><span aria-hidden="true"></span> WHAT WE TREAT</p>
+        <h2 id="painShowcaseTitle">Say <span>Goodbye</span><br>to pain.</h2>
+        <p class="pain-subtitle">Arti Physiotherapy provides treatment for musculoskeletal issues from head to toe &mdash; neck, back, shoulder, knee and more.</p>
+        <button type="button" class="pain-book-btn" onclick="openPopup()">
+          Book a free consultation <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </button>
       </div>
 
       <div class="pain-visual">
         <div class="pain-image">
-          <img src="images/running.png" alt="Running woman physiotherapy">
-
-          <!-- Orange pain highlight dots on body -->
-          <!-- <div class="pain-dot pain-dot-shoulder"></div>
-          <div class="pain-dot pain-dot-elbow"></div>
-          <div class="pain-dot pain-dot-hip"></div>
-          <div class="pain-dot pain-dot-knee"></div>
-          <div class="pain-dot pain-dot-ankle"></div> -->
+          <img src="images/running.png" alt="Runner with highlighted joint and muscle pain areas">
         </div>
         <div class="pain-right-panel">
           <div class="pain-right-inner">
-            <ul class="pain-areas-list">
-              <li class="active"><span>Neck</span><span class="symbol">&bull;</span></li>
-              <li><span>Shoulder</span><span class="symbol">+</span></li>
-              <li><span>Elbow</span><span class="symbol">+</span></li>
-              <li><span>Lower Back</span><span class="symbol">+</span></li>
-              <li><span>Hip</span><span class="symbol">+</span></li>
-              <li><span>Wrist</span><span class="symbol">+</span></li>
-              <li><span>Hand</span><span class="symbol">+</span></li>
-              <li><span>Knee</span><span class="symbol">+</span></li>
-              <li><span>Ankle</span><span class="symbol">+</span></li>
+            <div class="pain-selector-heading">
+              <h3>Where does it hurt?</h3>
+              <p>Select a body area to explore.</p>
+            </div>
+            <ul class="pain-areas-list" aria-label="Areas of treatment">
+              <li class="pain-area-item active" data-area="Neck">
+                <button class="pain-area-select" type="button" aria-pressed="true" aria-controls="painAreaDetail">Neck</button>
+                <button class="symbol" type="button" aria-label="More information about neck pain"><span aria-hidden="true">+</span></button>
+              </li>
+              <li class="pain-area-item" data-area="Shoulder">
+                <button class="pain-area-select" type="button" aria-pressed="false" aria-controls="painAreaDetail">Shoulder</button>
+                <button class="symbol" type="button" aria-label="More information about shoulder pain"><span aria-hidden="true">+</span></button>
+              </li>
+              <li class="pain-area-item" data-area="Elbow">
+                <button class="pain-area-select" type="button" aria-pressed="false" aria-controls="painAreaDetail">Elbow</button>
+                <button class="symbol" type="button" aria-label="More information about elbow pain"><span aria-hidden="true">+</span></button>
+              </li>
+              <li class="pain-area-item" data-area="Lower Back">
+                <button class="pain-area-select" type="button" aria-pressed="false" aria-controls="painAreaDetail">Lower Back</button>
+                <button class="symbol" type="button" aria-label="More information about lower back pain"><span aria-hidden="true">+</span></button>
+              </li>
+              <li class="pain-area-item" data-area="Hip">
+                <button class="pain-area-select" type="button" aria-pressed="false" aria-controls="painAreaDetail">Hip</button>
+                <button class="symbol" type="button" aria-label="More information about hip pain"><span aria-hidden="true">+</span></button>
+              </li>
+              <li class="pain-area-item" data-area="Wrist">
+                <button class="pain-area-select" type="button" aria-pressed="false" aria-controls="painAreaDetail">Wrist</button>
+                <button class="symbol" type="button" aria-label="More information about wrist pain"><span aria-hidden="true">+</span></button>
+              </li>
+              <li class="pain-area-item" data-area="Hand">
+                <button class="pain-area-select" type="button" aria-pressed="false" aria-controls="painAreaDetail">Hand</button>
+                <button class="symbol" type="button" aria-label="More information about hand pain"><span aria-hidden="true">+</span></button>
+              </li>
+              <li class="pain-area-item" data-area="Knee">
+                <button class="pain-area-select" type="button" aria-pressed="false" aria-controls="painAreaDetail">Knee</button>
+                <button class="symbol" type="button" aria-label="More information about knee pain"><span aria-hidden="true">+</span></button>
+              </li>
+              <li class="pain-area-item" data-area="Ankle">
+                <button class="pain-area-select" type="button" aria-pressed="false" aria-controls="painAreaDetail">Ankle</button>
+                <button class="symbol" type="button" aria-label="More information about ankle pain"><span aria-hidden="true">+</span></button>
+              </li>
             </ul>
 
-            <div class="pain-detail-card">
+            <div class="pain-detail-card" id="painAreaDetail" aria-live="polite">
               <div class="pain-detail-header">
-                <div>
-                  <h3>Elbow</h3>
-                  <p>Tennis elbow, golfer&apos;s elbow and biceps tendinopathy</p>
-                </div>
-                
+                <div class="pain-detail-label"><i class="fa-solid fa-heart-pulse" aria-hidden="true"></i> Selected area</div>
+                <h3>Neck pain</h3>
+                <p>Poor posture at desk or mobile, long hours of sitting, stress-related muscle tension or past injuries.</p>
               </div>
-              <button type="button" class="pain-know-more-btn" onclick="openPopup()">know more</button>
+              <button type="button" class="pain-know-more-btn">Learn more <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
             </div>
           </div>
         </div>
@@ -1657,55 +1680,83 @@
         }
       };
 
+      var selectedArea = 'Neck';
+      var previousPainBodyOverflow = null;
+      var previousPainFocus = null;
+      var areaItems = Array.from(document.querySelectorAll('.pain-showcase .pain-area-item'));
+      var detailTitle = document.querySelector('#painAreaDetail h3');
+      var detailText = document.querySelector('#painAreaDetail .pain-detail-header p');
+      var detailButton = document.querySelector('.pain-showcase .pain-know-more-btn');
+
+      function selectPainArea(area) {
+        var info = painData[area];
+        if (!info) return;
+        selectedArea = area;
+        areaItems.forEach(function (item) {
+          var active = item.dataset.area === area;
+          item.classList.toggle('active', active);
+          var selectButton = item.querySelector('.pain-area-select');
+          if (selectButton) selectButton.setAttribute('aria-pressed', String(active));
+        });
+        if (detailTitle) detailTitle.textContent = area + ' pain';
+        if (detailText) detailText.textContent = info.cause;
+        if (detailButton) detailButton.setAttribute('aria-label', 'Learn more about ' + area.toLowerCase() + ' pain');
+      }
+
       function openPainModal(area) {
         var info = painData[area];
         if (!info) return;
+        selectPainArea(area);
 
         if (titleEl) titleEl.textContent = area + ' pain';
         if (causeEl) causeEl.textContent = info.cause;
         if (solutionEl) solutionEl.textContent = info.solution;
 
+        if (!modalOverlay.classList.contains('is-visible')) {
+          previousPainBodyOverflow = document.body.style.overflow;
+          previousPainFocus = document.activeElement;
+        }
         modalOverlay.classList.add('is-visible');
         document.body.style.overflow = 'hidden';
+        if (closeBtn) closeBtn.focus();
       }
 
       function closePainModal() {
+        if (!modalOverlay.classList.contains('is-visible')) return;
         modalOverlay.classList.remove('is-visible');
-        document.body.style.overflow = '';
+        if (previousPainBodyOverflow !== null) {
+          document.body.style.overflow = previousPainBodyOverflow;
+          previousPainBodyOverflow = null;
+        }
+        if (previousPainFocus && typeof previousPainFocus.focus === 'function') previousPainFocus.focus();
+        previousPainFocus = null;
       }
 
-      // Attach click handlers to each symbol next to the body part name
-      var symbols = document.querySelectorAll('.pain-areas-list li .symbol');
-      symbols.forEach(function (symbol) {
-        symbol.style.cursor = 'pointer';
-        symbol.addEventListener('click', function (event) {
-          event.stopPropagation();
-          var labelEl = this.previousElementSibling;
-          var area = labelEl ? (labelEl.textContent || '').trim() : '';
-          if (!area) return;
-          openPainModal(area);
+      areaItems.forEach(function (item) {
+        var selectButton = item.querySelector('.pain-area-select');
+        var moreButton = item.querySelector('.symbol');
+        if (selectButton) selectButton.addEventListener('click', function () {
+          selectPainArea(item.dataset.area);
+        });
+        if (moreButton) moreButton.addEventListener('click', function () {
+          openPainModal(item.dataset.area);
         });
       });
 
-      // Close on close button
-      if (closeBtn) {
-        closeBtn.addEventListener('click', function () {
-          closePainModal();
-        });
-      }
+      if (detailButton) detailButton.addEventListener('click', function () {
+        openPainModal(selectedArea);
+      });
 
-      // Close when clicking outside the modal box
+      selectPainArea(selectedArea);
+
+      if (closeBtn) closeBtn.addEventListener('click', closePainModal);
+
       modalOverlay.addEventListener('click', function (event) {
-        if (event.target === modalOverlay) {
-          closePainModal();
-        }
+        if (event.target === modalOverlay) closePainModal();
       });
 
-      // Close on Escape key
       document.addEventListener('keydown', function (event) {
-        if (event.key === 'Escape' && modalOverlay.classList.contains('is-visible')) {
-          closePainModal();
-        }
+        if (event.key === 'Escape' && modalOverlay.classList.contains('is-visible')) closePainModal();
       });
     })();
   </script>
@@ -3340,6 +3391,409 @@ html body #popupForm .form-footer p {
   html body #popupForm .form-actions { margin: 10px 0 8px !important; }
   html body #popupForm .submit-btn { padding: 10px 18px !important; }
 }
+
+/* WHAT WE TREAT — premium treatment showcase.
+   All design rules are scoped; no other page section is restyled. */
+html body .pain-section.pain-showcase {
+  box-sizing: border-box !important;
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 26px 0 !important;
+  background: transparent !important;
+}
+html body .pain-showcase .pain-section-inner {
+  box-sizing: border-box !important;
+  width: calc(100% - 40px) !important;
+  max-width: 1240px !important;
+  min-width: 0 !important;
+  height: auto !important;
+  margin: 0 auto !important;
+  padding: clamp(22px, 2.8vw, 38px) !important;
+  display: grid !important;
+  grid-template-columns: minmax(0, .92fr) minmax(0, 1.9fr) !important;
+  align-items: center !important;
+  gap: clamp(22px, 2.5vw, 34px) !important;
+  border: 1px solid #e2e8eb !important;
+  border-radius: 30px !important;
+  background: radial-gradient(ellipse at 20% 8%, #fffdf7 0%, #f8f5ef 42%, #e9eff3 100%) !important;
+  box-shadow: 0 16px 45px rgba(16,42,59,.08) !important;
+  overflow: hidden !important;
+}
+html body .pain-showcase .pain-text {
+  box-sizing: border-box !important;
+  min-width: 0 !important;
+  width: auto !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  text-align: left !important;
+}
+html body .pain-showcase .pain-eyebrow {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  margin: 0 0 14px !important;
+  color: #86643c !important;
+  font-size: .75rem !important;
+  font-weight: 800 !important;
+  letter-spacing: .13em !important;
+  text-transform: uppercase !important;
+  line-height: 1.4 !important;
+}
+html body .pain-showcase .pain-eyebrow span {
+  width: 7px !important;
+  height: 7px !important;
+  border-radius: 50% !important;
+  display: inline-block !important;
+  background: #b99563 !important;
+  flex-shrink: 0 !important;
+}
+html body .pain-showcase .pain-text h2 {
+  color: var(--arti-navy) !important;
+  font-size: clamp(2.45rem, 3.6vw, 3.6rem) !important;
+  font-weight: 900 !important;
+  letter-spacing: -.047em !important;
+  line-height: 1.06 !important;
+  margin: 0 0 19px !important;
+  text-transform: none !important;
+  text-shadow: none !important;
+}
+html body .pain-showcase .pain-text h2 span {
+  color: #86643c !important;
+  -webkit-text-fill-color: #86643c !important;
+  background: none !important;
+}
+html body .pain-showcase .pain-subtitle {
+  max-width: 37ch !important;
+  margin: 0 0 24px !important;
+  color: var(--arti-muted) !important;
+  font-size: clamp(.96rem, 1.25vw, 1.1rem) !important;
+  font-weight: 500 !important;
+  line-height: 1.75 !important;
+  text-transform: none !important;
+}
+html body .pain-showcase .pain-book-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 12px !important;
+  box-sizing: border-box !important;
+  min-height: 50px !important;
+  width: fit-content !important;
+  max-width: 100% !important;
+  padding: 13px 18px !important;
+  margin: 0 !important;
+  border: 1px solid var(--arti-navy) !important;
+  border-radius: 11px !important;
+  background: var(--arti-navy) !important;
+  color: #fff !important;
+  font-size: .92rem !important;
+  font-weight: 750 !important;
+  line-height: 1.35 !important;
+  text-transform: none !important;
+  cursor: pointer !important;
+  box-shadow: 0 8px 20px rgba(16,42,59,.16) !important;
+  transition: background .18s ease, transform .18s ease !important;
+}
+html body .pain-showcase .pain-book-btn i { color: var(--arti-champagne) !important; }
+html body .pain-showcase .pain-book-btn:hover {
+  background: var(--arti-blue) !important;
+  transform: translateY(-1px) !important;
+}
+
+html body .pain-showcase .pain-visual {
+  box-sizing: border-box !important;
+  display: grid !important;
+  grid-template-columns: minmax(0, .92fr) minmax(0, 1.1fr) !important;
+  gap: 16px !important;
+  align-items: stretch !important;
+  width: auto !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+html body .pain-showcase .pain-image {
+  box-sizing: border-box !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  position: relative !important;
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  height: auto !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 1px solid rgba(24,54,74,.12) !important;
+  border-radius: 22px !important;
+  background: #e7ece6 !important;
+  box-shadow: 0 12px 28px rgba(16,42,59,.08) !important;
+  overflow: hidden !important;
+}
+html body .pain-showcase .pain-image img {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  max-height: 535px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+html body .pain-showcase .pain-right-panel {
+  box-sizing: border-box !important;
+  min-width: 0 !important;
+  width: 100% !important;
+  max-width: none !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 16px !important;
+  border: 1px solid #dce6eb !important;
+  border-radius: 22px !important;
+  background: #fff !important;
+  color: var(--arti-navy) !important;
+  box-shadow: 0 10px 28px rgba(16,42,59,.07) !important;
+}
+html body .pain-showcase .pain-right-inner {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 13px !important;
+  box-sizing: border-box !important;
+  height: 100% !important;
+  min-width: 0 !important;
+  width: 100% !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  background: transparent !important;
+}
+html body .pain-showcase .pain-selector-heading h3 {
+  font-size: 1.2rem !important;
+  font-weight: 850 !important;
+  margin: 0 0 3px !important;
+  line-height: 1.2 !important;
+  color: var(--arti-navy) !important;
+  letter-spacing: -.025em !important;
+  text-transform: none !important;
+}
+html body .pain-showcase .pain-selector-heading p {
+  font-size: .82rem !important;
+  line-height: 1.4 !important;
+  color: var(--arti-muted) !important;
+  margin: 0 !important;
+  text-transform: none !important;
+}
+html body .pain-showcase .pain-areas-list {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0,1fr)) !important;
+  gap: 7px !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  list-style: none !important;
+}
+html body .pain-showcase .pain-areas-list li.pain-area-item {
+  display: flex !important;
+  align-items: stretch !important;
+  justify-content: space-between !important;
+  flex-wrap: nowrap !important;
+  box-sizing: border-box !important;
+  width: auto !important;
+  min-width: 0 !important;
+  min-height: 43px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 1px solid #e0e7eb !important;
+  border-radius: 10px !important;
+  background: #f7f9fa !important;
+  color: var(--arti-navy) !important;
+  overflow: hidden !important;
+  box-shadow: none !important;
+  transition: background .18s ease, border-color .18s ease !important;
+}
+html body .pain-showcase .pain-areas-list li.pain-area-item:hover {
+  background: #eef3f5 !important;
+  border-color: #b5c9d3 !important;
+}
+html body .pain-showcase .pain-areas-list li.pain-area-item.active,
+html body .pain-showcase .pain-areas-list li.pain-area-item.active:hover {
+  background: var(--arti-navy) !important;
+  border-color: var(--arti-navy) !important;
+  color: #fff !important;
+  box-shadow: 0 3px 8px rgba(24,54,74,.13) !important;
+}
+html body .pain-showcase .pain-area-select,
+html body .pain-showcase .pain-areas-list button.symbol {
+  display: flex !important;
+  align-items: center !important;
+  box-sizing: border-box !important;
+  background: transparent !important;
+  color: inherit !important;
+  border: none !important;
+  box-shadow: none !important;
+  text-transform: none !important;
+  cursor: pointer !important;
+  margin: 0 !important;
+  font-family: inherit !important;
+  font-weight: 700 !important;
+  text-align: left !important;
+  line-height: 1.2 !important;
+  outline-offset: -3px !important;
+}
+html body .pain-showcase .pain-area-select {
+  flex: 1 1 auto !important;
+  justify-content: flex-start !important;
+  min-width: 0 !important;
+  width: auto !important;
+  padding: 8px 2px 8px 10px !important;
+  font-size: .81rem !important;
+  overflow-wrap: anywhere !important;
+}
+html body .pain-showcase .pain-areas-list button.symbol {
+  flex: 0 0 33px !important;
+  width: 33px !important;
+  min-width: 33px !important;
+  justify-content: center !important;
+  padding: 0 !important;
+  color: #526575 !important;
+  font-size: 1rem !important;
+  border-left: 1px solid rgba(24,54,74,.08) !important;
+  border-radius: 0 !important;
+}
+html body .pain-showcase .pain-areas-list button.symbol span { color: inherit !important; }
+html body .pain-showcase .pain-areas-list li.active button.symbol {
+  color: var(--arti-champagne) !important;
+  border-left-color: rgba(255,255,255,.14) !important;
+}
+html body .pain-showcase .pain-areas-list button.symbol:hover { background: rgba(185,149,99,.18) !important; }
+html body .pain-showcase .pain-areas-list button:focus-visible { outline: 2px solid #b99563 !important; }
+
+html body .pain-showcase .pain-detail-card {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 11px !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  margin: auto 0 0 !important;
+  padding: 13px !important;
+  border: 1px solid #e8dcc8 !important;
+  border-radius: 13px !important;
+  background: linear-gradient(145deg,#f9f6ef,#f4f7f8) !important;
+  box-shadow: none !important;
+  text-align: left !important;
+}
+html body .pain-showcase .pain-detail-header {
+  display: block !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  min-width: 0 !important;
+}
+html body .pain-showcase .pain-detail-label {
+  display: flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  color: #86643c !important;
+  font-size: .69rem !important;
+  font-weight: 800 !important;
+  line-height: 1.3 !important;
+  text-transform: uppercase !important;
+  letter-spacing: .07em !important;
+  margin: 0 0 6px !important;
+}
+html body .pain-showcase .pain-detail-header h3 {
+  color: var(--arti-navy) !important;
+  font-size: 1.2rem !important;
+  font-weight: 850 !important;
+  letter-spacing: -.02em !important;
+  line-height: 1.25 !important;
+  margin: 0 0 5px !important;
+  text-transform: none !important;
+}
+html body .pain-showcase .pain-detail-header p {
+  margin: 0 !important;
+  color: var(--arti-muted) !important;
+  font-size: .82rem !important;
+  line-height: 1.55 !important;
+  font-weight: 500 !important;
+  text-transform: none !important;
+}
+html body .pain-showcase .pain-know-more-btn {
+  display: inline-flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  min-height: 42px !important;
+  margin: 0 !important;
+  padding: 9px 13px !important;
+  background: var(--arti-navy) !important;
+  border: 1px solid var(--arti-navy) !important;
+  color: #fff !important;
+  border-radius: 9px !important;
+  font-size: .82rem !important;
+  font-weight: 750 !important;
+  line-height: 1.3 !important;
+  text-transform: none !important;
+  box-shadow: none !important;
+}
+html body .pain-showcase .pain-know-more-btn:hover { background: var(--arti-blue) !important; }
+html body .pain-showcase .pain-know-more-btn i { color: var(--arti-champagne) !important; }
+
+@media (max-width: 1050px) {
+  html body .pain-showcase .pain-section-inner {
+    grid-template-columns: minmax(0,1fr) !important;
+    align-items: stretch !important;
+    padding: 26px !important;
+  }
+  html body .pain-showcase .pain-text { max-width: 650px !important; }
+  html body .pain-showcase .pain-subtitle { max-width: 60ch !important; }
+  html body .pain-showcase .pain-visual {
+    grid-template-columns: minmax(0,.95fr) minmax(0,1fr) !important;
+    gap: 20px !important;
+  }
+  html body .pain-showcase .pain-image img { max-height: 480px !important; }
+}
+@media (max-width: 620px) {
+  html body .pain-section.pain-showcase { padding: 15px 0 !important; }
+  html body .pain-showcase .pain-section-inner {
+    width: calc(100% - 24px) !important;
+    border-radius: 21px !important;
+    padding: 19px !important;
+    gap: 22px !important;
+  }
+  html body .pain-showcase .pain-text h2 { font-size: clamp(2rem,9vw,2.8rem) !important; }
+  html body .pain-showcase .pain-subtitle { margin-bottom: 19px !important; }
+  html body .pain-showcase .pain-visual {
+    grid-template-columns: minmax(0,1fr) !important;
+    gap: 16px !important;
+  }
+  html body .pain-showcase .pain-image { border-radius: 17px !important; }
+  html body .pain-showcase .pain-image img {
+    max-height: 340px !important;
+    width: 100% !important;
+  }
+  html body .pain-showcase .pain-right-panel { border-radius: 17px !important; padding: 14px !important; }
+  html body .pain-showcase .pain-right-inner { gap: 11px !important; }
+}
+@media (max-width: 340px) {
+  html body .pain-showcase .pain-section-inner { padding: 14px !important; }
+  html body .pain-showcase .pain-areas-list { grid-template-columns: minmax(0,1fr) !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html body .pain-showcase button,
+  html body .pain-showcase .pain-area-item { transition: none !important; transform: none !important; }
+}
+
 </style>
 
 </body>
