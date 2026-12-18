@@ -640,7 +640,7 @@ body.invoice-theme #content main #history-page {
         const formData = new FormData();
         formData.append('file', pdfBlob, filename);
         formData.append('PhonenumberID', '829751103552244');
-        formData.append('PermanentAccessToken', 'xxxxx');
+        formData.append('PermanentAccessToken', 'EAAL4gcSM2z0BQNrMwIHFm7v0TyTpmzBZBHmiCG3StYPwiGlSc7yHoShCTYeA7rRnPVrb1MMVI2SiUjpq9TtidCqBh58uH9WiRWq654zTD9FIrmcyW02pT1iHS5yUpgxMqZBOyWYJcyY0gn1qvsaWXxjPO5u8SZCqiV8MCVDvU3HZCOAws8eTYjICXyE1oZAKXRAZDZD');
 
         const uploadRes = await fetch('https://botclap.com/getMediaID', { method: 'POST', body: formData });
         const result = await uploadRes.json();
@@ -650,7 +650,7 @@ body.invoice-theme #content main #history-page {
         const invoiceDate = new Date().toLocaleDateString("en-GB");
         const var1 = encodeURIComponent(treatmentDescription);
         const var2 = encodeURIComponent(invoiceDate);
-        const finalUrl = `zzzzzzzzzzzz`;
+        const finalUrl = `https://botclap.com/apinotification/1352106806564501/919038657263/clinicrecp/UTILITY/${patientNumber}/ArtiPhysiotherapy-Invoice/EAAL4gcSM2z0BQNrMwIHFm7v0TyTpmzBZBHmiCG3StYPwiGlSc7yHoShCTYeA7rRnPVrb1MMVI2SiUjpq9TtidCqBh58uH9WiRWq654zTD9FIrmcyW02pT1iHS5yUpgxMqZBOyWYJcyY0gn1qvsaWXxjPO5u8SZCqiV8MCVDvU3HZCOAws8eTYjICXyE1oZAKXRAZDZD/829751103552244?mediaURL=${mediaId}&body1=${var1}&body2=${var2}`;
 
         console.log("📨 Final API URL:", finalUrl);
         const response = await fetch(finalUrl);
