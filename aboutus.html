@@ -344,6 +344,147 @@
     .why-exist-icon-wrap i {
       font-size: 24px;
     }
+    /* Scoped digital patient care section — navy and champagne theme */
+    .arti-digital-care {
+      padding: 32px 20px 52px;
+      box-sizing: border-box;
+      background: #F8F6F0;
+    }
+    .arti-digital-care *, .arti-digital-care *::before, .arti-digital-care *::after {
+      box-sizing: border-box;
+    }
+    .arti-digital-care .arti-digital-care__panel {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      align-items: center;
+      gap: clamp(24px, 4vw, 56px);
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: clamp(26px, 5vw, 54px);
+      background: linear-gradient(125deg, #102A3B, #204556);
+      border: 1px solid rgba(228, 207, 172, .32);
+      border-radius: 24px;
+      box-shadow: 0 14px 34px rgba(16, 42, 59, .12);
+      font-family: Nunito, Arial, sans-serif;
+      text-align: left;
+      color: #F4F7F8;
+    }
+    .arti-digital-care .arti-digital-care__eyebrow {
+      margin: 0 0 14px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: #E4CFAC;
+    }
+    .arti-digital-care #arti-digital-care-title {
+      margin: 0 0 20px;
+      font-size: clamp(30px, 3.4vw, 45px);
+      line-height: 1.13;
+      font-weight: 800;
+      letter-spacing: -.035em;
+      color: #FFFFFF;
+      text-transform: none;
+    }
+    .arti-digital-care #arti-digital-care-title span { color: #E4CFAC; }
+    .arti-digital-care .arti-digital-care__description {
+      font-size: 16px;
+      line-height: 1.75;
+      color: #DDE7EB;
+      margin: 0 0 24px;
+      text-transform: none;
+    }
+    .arti-digital-care .arti-digital-care__partner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 16px;
+      color: #DDE7EB;
+      font-size: 13px;
+    }
+    .arti-digital-care .arti-digital-care__link {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 17px;
+      min-height: 44px;
+      border-radius: 10px;
+      background: #E4CFAC;
+      color: #102A3B !important;
+      font-size: 14px;
+      font-weight: 800;
+      text-decoration: none;
+      border: 1px solid #E4CFAC;
+      transition: background .2s ease;
+      text-transform: none;
+    }
+    .arti-digital-care .arti-digital-care__link:hover {
+      background: #F6E9D3;
+      color: #102A3B !important;
+    }
+    .arti-digital-care .arti-digital-care__link:focus-visible {
+      outline: 2px solid #FFFFFF;
+      outline-offset: 4px;
+    }
+    .arti-digital-care .arti-digital-care__features {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+      margin: 0;
+      padding: 0;
+    }
+    .arti-digital-care .arti-digital-care__features li {
+      display: grid;
+      grid-template-columns: 42px minmax(0, 1fr);
+      align-items: center;
+      gap: 14px;
+      padding: 17px;
+      background: rgba(255, 255, 255, .07);
+      border: 1px solid rgba(228, 207, 172, .22);
+      border-radius: 14px;
+      margin: 0;
+      color: #F4F7F8;
+    }
+    .arti-digital-care .arti-digital-care__features i {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: rgba(228, 207, 172, .12);
+      color: #E4CFAC;
+      font-size: 19px;
+    }
+    .arti-digital-care .arti-digital-care__features strong {
+      display: block;
+      font-size: 15px;
+      color: #FFFFFF;
+      margin: 0 0 4px;
+      text-transform: none;
+    }
+    .arti-digital-care .arti-digital-care__features small {
+      display: block;
+      font-size: 13px;
+      line-height: 1.55;
+      color: #DDE7EB;
+      text-transform: none;
+    }
+    @media (max-width: 760px) {
+      .arti-digital-care { padding: 24px 16px 36px; }
+      .arti-digital-care .arti-digital-care__panel {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 24px;
+        border-radius: 18px;
+      }
+    }
+    @media (max-width: 360px) {
+      .arti-digital-care .arti-digital-care__panel { padding: 20px; }
+      .arti-digital-care .arti-digital-care__features li {
+        padding: 12px;
+        gap: 10px;
+      }
+    }
+
   </style>
 
 </head>
@@ -451,6 +592,40 @@
     </div>
   </section>
 
+
+  <!-- Digital patient communication and technology partner -->
+  <section class="arti-digital-care" aria-labelledby="arti-digital-care-title">
+    <div class="arti-digital-care__panel">
+      <div class="arti-digital-care__intro">
+        <p class="arti-digital-care__eyebrow">Digital Patient Care</p>
+        <h2 id="arti-digital-care-title">Connected care.<br><span>Better communication.</span></h2>
+        <p class="arti-digital-care__description">
+          At Arti Physiotherapy, we use BotClap to capture online patient enquiries
+          and manage WhatsApp communication, helping our team organise enquiries
+          and respond to questions about clinic timings, location and appointments.
+        </p>
+        <div class="arti-digital-care__partner">
+          <span>Technology partner</span>
+          <a class="arti-digital-care__link" href="https://botclap.com/"
+             target="_blank" rel="noopener"
+             aria-label="Explore BotClap, our technology partner (opens in a new tab)">
+            Explore BotClap <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+      <ul class="arti-digital-care__features" aria-label="Digital communication features">
+        <li><i class="fa-solid fa-clipboard-list" aria-hidden="true"></i>
+          <span><strong>Website enquiries</strong><small>Connect with our clinic through the online form.</small></span>
+        </li>
+        <li><i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+          <span><strong>WhatsApp communication</strong><small>Find clinic timings, location and other information.</small></span>
+        </li>
+        <li><i class="fa-regular fa-envelope" aria-hidden="true"></i>
+          <span><strong>Enquiry notifications</strong><small>Help our clinic team keep track of new enquiries.</small></span>
+        </li>
+      </ul>
+    </div>
+  </section>
 
   <section id="footer">
     <footer>
