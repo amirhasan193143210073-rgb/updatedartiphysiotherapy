@@ -1580,6 +1580,13 @@
           <p>©2024 Arti Physiotherapy | All rights reserved | Email at support@artiphysiotherapy.com or call at +91-8910924206 for any queries</p>
         </div>
 
+        <!-- BotClap technology attribution -->
+        <div class="arti-botclap-credit">
+          <span>Patient enquiries &amp; WhatsApp automation powered by</span>
+          <a href="https://botclap.com/" target="_blank" rel="nofollow noopener"
+             aria-label="BotClap — opens in a new tab">BotClap <span aria-hidden="true" class="arti-botclap-link-arrow">↗</span></a>
+        </div>
+
       </div>
     </footer>
   </section>
@@ -3221,6 +3228,50 @@ html body #footer .footer-social-icons a {
 html body #footer .footer-social-icons a:hover {
   background: var(--arti-champagne) !important;
   color: var(--arti-navy-deep) !important;
+}
+
+/* BotClap footer attribution */
+html body #footer .arti-botclap-credit {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 6px 10px;
+  padding: 12px 16px 16px;
+  background: var(--arti-navy-deep);
+  color: #D9E4EA;
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.6;
+  border-top: 1px solid rgba(228,207,172,.16);
+}
+html body #footer .arti-botclap-credit a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 11px;
+  border: 1px solid rgba(228,207,172,.4);
+  border-radius: 20px;
+  background: rgba(228,207,172,.09);
+  color: var(--arti-champagne) !important;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background .2s ease, color .2s ease;
+}
+html body #footer .arti-botclap-credit a:hover {
+  background: var(--arti-champagne);
+  color: var(--arti-navy-deep) !important;
+}
+html body #footer .arti-botclap-credit a:focus-visible {
+  outline: 2px solid var(--arti-champagne) !important;
+  outline-offset: 3px;
+}
+html body #footer .arti-botclap-link-arrow { font-size: 12px; }
+@media (max-width: 480px) {
+  html body #footer .arti-botclap-credit {
+    font-size: 12px;
+    padding: 10px 12px 14px;
+  }
 }
 
 /* Visible keyboard focus without changing interaction or layout */
